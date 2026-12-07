@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Label Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ENC2135 writing portfolio by Anna-Mariya Kvashchuk, Florida State University, Fall 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: a regulatory "facts panel" opens the page; below it, each piece of writing sits on a shelf with its own label strip. */
+:root {
+  --bg: #F3F4F1;
+  --card: #FFFFFF;
+  --ink: #1A1C1B;
+  --muted: #5B615D;
+  --rule: #1A1C1B;
+  --hair: #CDD1CC;
+  --garnet: #782F40;
+  --garnet-soft: #F1E3E6;
+  --gold: #B39A5E;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131514; --card: #1B1E1C; --ink: #E9EBE7; --muted: #A2A9A4; --rule: #E9EBE7;
+    --hair: #343935; --garnet: #DB8C9C; --garnet-soft: #3A2228; --gold: #CEB888; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131514; --card: #1B1E1C; --ink: #E9EBE7; --muted: #A2A9A4; --rule: #E9EBE7;
+  --hair: #343935; --garnet: #DB8C9C; --garnet-soft: #3A2228; --gold: #CEB888; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--serif); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--garnet); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--garnet); outline-offset: 3px; border-radius: 2px; }
+.wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+
+/* top bar */
+.topbar { border-bottom: 1px solid var(--hair); }
+.topbar .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; padding-block: 14px; }
+.topbar .who { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: 15px; letter-spacing: .02em; }
+.topbar nav { display: flex; gap: 20px; font-family: var(--mono); font-size: 13px; }
+.topbar nav a { color: var(--ink); text-decoration: none; }
+.topbar nav a:hover { color: var(--garnet); }
+
+/* hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; padding-block: 64px 72px; }
+.hero h1 {
+  font-weight: 800; font-stretch: 72%; font-size: clamp(48px, 8.4vw, 104px); line-height: .9; letter-spacing: -.01em; text-transform: uppercase;
+}
+.hero h1 em { font-style: normal; color: var(--garnet); }
+.hero .lede { max-width: 34em; margin: 28px 0 0; font-size: 19px; }
+.hero .course { margin-top: 28px; display: flex; flex-direction: column; gap: 4px; }
+
+.facts { border: 2px solid var(--rule); background: var(--card); padding: 14px 16px 16px; font-family: var(--display); }
+.facts h2 { font-weight: 900; font-stretch: 75%; font-size: 40px; line-height: 1; letter-spacing: -.01em; }
+.facts .bar { height: 10px; background: var(--rule); margin: 10px 0 6px; }
+.facts .bar.mid { height: 5px; }
+.facts dl { margin: 0; }
+.facts .row { display: flex; gap: 16px; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--hair); font-size: 15px; }
+.facts .row:last-child { border-bottom: 0; }
+.facts dt { font-weight: 700; flex: none; }
+.facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; min-width: 0; }
+.facts .note { font-size: 14px; line-height: 1.45; margin: 8px 0 0; }
+.facts .note b { font-weight: 800; }
+
+/* sections */
+section.block { padding-block: 72px; border-top: 1px solid var(--hair); }
+.section-head { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between; margin-bottom: 36px; }
+.section-head h2 { font-weight: 800; font-stretch: 78%; font-size: clamp(32px, 4.6vw, 48px); line-height: 1; text-transform: uppercase; }
+.section-head p { margin: 0; max-width: 34em; color: var(--muted); }
+
+/* one claim, three audiences */
+.claims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); background: var(--card); }
+.claim { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.claim + .claim { border-left: 1px solid var(--rule); }
+.claim blockquote { margin: 0; font-size: 18px; line-height: 1.5; }
+.claim blockquote mark { background: var(--garnet-soft); color: inherit; padding: 0 2px; }
+.claim .tags { margin-top: auto; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-family: var(--mono); font-size: 12.5px; }
+.claim .tags dt { color: var(--muted); }
+.claim .tags dd { margin: 0; }
+.claim a.src { font-family: var(--mono); font-size: 12.5px; }
+
+/* works */
+.project { margin-top: 56px; }
+.project:first-of-type { margin-top: 0; }
+.project-head { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; padding-bottom: 10px; border-bottom: 5px solid var(--rule); }
+.project-head h3 { font-weight: 800; font-stretch: 80%; font-size: 24px; text-transform: uppercase; letter-spacing: .01em; }
+.project-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.work { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; padding-block: 28px; border-bottom: 1px solid var(--hair); scroll-margin-top: 16px; }
+.label { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; align-content: start; margin: 0; }
+.label dt { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; padding-top: 1px; }
+.label dd { margin: 0; font-variant-numeric: tabular-nums; }
+.work-body { min-width: 0; }
+.work h4 { font-family: var(--display); font-weight: 700; font-stretch: 90%; font-size: 26px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.work .sub { font-style: italic; color: var(--muted); margin: 4px 0 0; }
+.work .desc { margin: 12px 0 0; max-width: 40em; }
+
+details { margin-top: 18px; }
+summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--garnet); border: 1.5px solid currentColor; padding: 8px 14px;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-size: 18px; line-height: 1; width: 10px; }
+details[open] summary::before { content: "\2212"; }
+summary:hover { background: var(--garnet-soft); }
+summary .wc { font-family: var(--mono); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+
+.reader { margin-top: 18px; background: var(--card); border: 1px solid var(--hair); padding: clamp(20px, 5vw, 56px); }
+.reader .inner { max-width: 66ch; margin: 0 auto; }
+.reader p { margin: 0 0 1em; }
+.reader .indent p { text-indent: 2em; }
+.reader .r-title { font-family: var(--serif); font-weight: 600; font-size: 24px; line-height: 1.25; text-align: center; margin: 0 0 6px; text-wrap: balance; }
+.reader .r-meta { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 2em; line-height: 1.5; }
+.reader h5 { font-family: var(--serif); font-weight: 600; font-size: 19px; margin: 1.6em 0 .4em; }
+.reader .refs-title { text-align: center; }
+.reader .ref { padding-left: 2em; text-indent: -2em; overflow-wrap: anywhere; }
+.reader .annot { margin: -.4em 0 1.4em 2em; }
+.reader .q { font-style: italic; text-indent: 0 !important; margin-top: 1.4em; }
+.reader .right { text-align: right; }
+.reader .stack p { margin: 0; }
+.reader .gap { margin-top: 1em !important; }
+
+/* process letter + revision notes */
+.letter-sheet { background: var(--card); border: 1px solid var(--rule); padding: clamp(20px, 5vw, 56px); }
+.letter-sheet .inner { max-width: 66ch; margin: 0 auto; }
+.letter-sheet p { margin: 0 0 1em; }
+.letter-sheet .ls-title { font-weight: 600; font-size: 22px; line-height: 1.3; text-align: center; margin: 0 0 1.2em; text-wrap: balance; }
+.letter-sheet .indent p { text-indent: 2em; }
+.letter-sheet .salute { font-weight: 600; }
+.letter-sheet .signoff { margin-top: 1.4em; }
+.todo {
+  border: 1.5px dashed var(--garnet); background: var(--garnet-soft); padding: 18px 20px; margin: 0 0 1em;
+  font-family: var(--display); font-size: 15px; line-height: 1.5;
+}
+.todo b { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 13px; color: var(--garnet); display: block; margin-bottom: 6px; }
+.todo ul { margin: 8px 0 0; padding-left: 20px; }
+.todo p { margin: 0; }
+.meter { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0 0 24px; flex-wrap: wrap; }
+.meter .track { flex: 1 1 200px; height: 8px; background: var(--hair); position: relative; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; background: var(--garnet); }
+.meter .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+.changes { margin-top: 18px; max-width: 46em; }
+.changes h5 { font-family: var(--display); font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 8px; }
+.changes p { margin: 0 0 .8em; }
+.status { display: inline-block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--hair); padding: 2px 8px; margin-top: 10px; color: var(--muted); }
+
+/* revision highlight */
+.reader .indent p.added-tag { text-indent: 0; margin: 1.4em 0 4px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--garnet); }
+.reader .added-inline { background: var(--garnet-soft); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 2px; }
+.reader p.added { background: var(--garnet-soft); box-shadow: -10px 0 0 var(--garnet-soft), 10px 0 0 var(--garnet-soft); }
+
+.reader .edit { text-decoration: underline dotted var(--garnet); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* instagram carousel */
+.carousel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; }
+.carousel figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.carousel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border: 1px solid var(--hair); background: #fff; }
+.carousel figcaption { font-family: var(--mono); font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+.carousel figcaption b { display: block; color: var(--ink); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+@media (max-width: 860px) { .carousel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* sources */
+.table-scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--card); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--hair); vertical-align: top; }
+thead th { font-family: var(--mono); font-weight: 500; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--rule); }
+tbody tr:last-child td { border-bottom: 0; }
+td.cite { min-width: 280px; }
+td.cite b { font-weight: 600; }
+td.cite span { display: block; color: var(--muted); font-size: 13.5px; }
+td.kind { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+td.dot, th.dot { text-align: center; width: 84px; }
+td.dot i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--garnet); }
+td.dot .none { color: var(--hair); }
+.table-note { font-size: 14px; color: var(--muted); margin: 14px 0 0; max-width: 46em; }
+
+/* footer */
+footer { border-top: 2px solid var(--rule); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-block: 24px 40px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 40px 56px; }
+  .claims { grid-template-columns: minmax(0, 1fr); }
+  .claim + .claim { border-left: 0; border-top: 1px solid var(--rule); }
+  .work { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .label { grid-template-columns: auto 1fr; order: 2; }
+  section.block { padding-block: 52px; }
+}
+@media (max-width: 420px) {
+  body { font-size: 16px; }
+  .facts h2 { font-size: 34px; }
+  .facts .row { font-size: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media print {
+  .topbar, summary, .todo, .meter { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section.block { padding-block: 24px; break-inside: auto; }
+  .reader, .letter-sheet, .facts, .claims, .table-scroll { border-color: #999; background: #fff; }
+  .work { break-inside: auto; }
+  .carousel img { break-inside: avoid; }
+  a { color: inherit; }
+}
+/* base reset (was supplied by the old host) */
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; } img { max-width: 100%; } [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="who">Anna-Mariya Kvashchuk</span>
+    <nav aria-label="Sections">
+      <a href="#process-letter">Reflection</a>
+      <a href="#revision">Revision</a>
+      <a href="#artifacts">Artifacts</a>
+      <a href="#campaign">Campaign</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">ENC2135 Writing Portfolio</p>
+      <h1>Beyond<br>the <em>Label</em></h1>
+      <p class="lede">This e-Portfolio, my third major project for ENC2135, collects my writing from the course. At its center is one question I followed all semester: what does a skincare label actually prove? It holds my reflective statement, a revised version of my Project 1 essay, the artifacts that show how that writing came together, and the campaign I wrote for two very different readers.</p>
+      <div class="course">
+        <span class="eyebrow">ENC2135 · Research, Genre, and Context</span>
+        <span class="eyebrow">Instructor Ali Cardelli · Florida State University · Fall 2026</span>
+      </div>
+    </div>
+
+    <aside class="facts" aria-label="Portfolio facts">
+      <h2>Portfolio Facts</h2>
+      <div class="bar"></div>
+      <dl>
+        <div class="row"><dt>Writer</dt><dd>Anna-Mariya Kvashchuk</dd></div>
+        <div class="row"><dt>Major</dt><dd>Chemical Engineering</dd></div>
+      </dl>
+      <div class="bar mid"></div>
+      <dl>
+        <div class="row"><dt>Active question</dt><dd>What does a label prove?</dd></div>
+        <div class="row"><dt>Reflective statement</dt><dd>1,223 / 1,000 words</dd></div>
+        <div class="row"><dt>Revised project</dt><dd>Investigative essay</dd></div>
+        <div class="row"><dt>Artifacts</dt><dd>3</dd></div>
+        <div class="row"><dt>Campaign</dt><dd>3 genres + rationale</dd></div>
+        <div class="row"><dt>Sources</dt><dd>6 peer-reviewed, 1 federal</dd></div>
+      </dl>
+      <div class="bar mid"></div>
+      <p class="note"><b>Directions:</b> Start with the reflective statement, then read the revised essay and the artifacts behind it.</p>
+      <p class="note"><b>Claims:</b> Every claim in this portfolio comes with its source.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="block" id="process-letter">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Reflective Statement</h2>
+      <p>What the course’s three major projects taught me about genre, composing, and rhetorical strategy, and how revising Project 1 sharpened one skill in particular.</p>
+    </div>
+    <div class="meter" aria-label="Reflective statement length">
+      <span>1,223 words</span>
+      <div class="track"><div class="fill" style="width: 100%"></div></div>
+      <span>Minimum 1,000</span>
+    </div>
+    <div class="letter-sheet"><div class="inner">
+      <p class="ls-title">Cumulative Reflection: Learning to Make Research Useful</p>
+      <p class="salute">Dear Ms. Cardelli,</p>
+      <div class="indent">
+        <p>Working with skincare labeling across Projects 1, 2, and 3 helped me understand how a writer’s decisions influence what readers take away. My topic concerned consumers encountering scientific product claims without understanding what they establish. Investigating that concern, persuading people to act, and presenting my work in a portfolio required different approaches. I became more aware of how purpose and audience should guide my writing. Revising Project 1 made that lesson clear because I had to reconsider the argument before polishing individual sentences.</p>
+        <p>Project 1 taught me to develop a research question that could guide an investigation. My PICOT question compared misleading or incomplete skincare labeling with transparent, evidence-based labeling and asked how each affected perceptions of efficacy and purchasing decisions. That question gave my research a direction, but the sources did not all answer it in the same way. Some examined product labels, others evaluated ingredients, and another studied purchase intentions. Developing the annotated bibliography required me to consider those relationships. I learned that a source can be credible and relevant while still being unable to prove the specific point I want to make.</p>
+        <p>That distinction changed how I understood credibility as a rhetorical strategy. A journal citation gives readers a way to check information, but credibility also depends on how accurately I represent the study. For example, research identifying vague packaging language cannot establish that the products are ineffective. Similarly, a study about an ingredient does not automatically demonstrate the performance of every formula containing it. These distinctions became central to my essay. I wanted my criticism of misleading language to meet the same standard of precision that I expected from skincare companies. A confident argument needed to acknowledge what remained uncertain.</p>
+        <p>Project 2 required me to think about what different audiences could do with that research. My Instagram carousel, Substack article, and formal letter shared a position, but each needed its own approach. On Instagram, the question “Tested for what?” could interrupt an assumption quickly. Large headlines and skincare photographs established the topic before readers reached the explanatory captions. The final request to save the post offered a specific action suited to the platform. The carousel showed me that visuals and short phrases can advance an argument while limiting the qualification I can include.</p>
+        <p>The Substack article gave me space to develop examples and establish a more conversational relationship with readers. Its opening places someone in a beauty store, tempted by a $42 serum they had not planned to purchase. That situation makes the stakes recognizable before the article introduces research. The hypothetical percentage claim then gives readers a way to question what a number actually measures. Through these choices, I learned how pathos and logos can support each other. The familiar experience gives readers a reason to care, while the explanation helps them examine the decision. Research becomes more useful when readers can connect it to something they might encounter.</p>
+        <p>The formal letter addressed product development and marketing teams, which required a different tone and request. These readers could change how evidence is communicated, so I proposed a linked webpage or QR code explaining a claim on one product. Acknowledging limited packaging space and proprietary formulas helped me consider their responsibilities. I learned that persuasion can become stronger when a request recognizes the recipient’s circumstances.</p>
+        <p>Project 3 extended this attention to audience by bringing the pieces together in a portfolio. Presenting them as a collection made me consider how a reader would understand the relationship between my research, campaign, and development as a writer. In this setting, the reflective statement explains choices that the finished pieces may not make visible by themselves. Selecting revised passages helped me identify a skill I could demonstrate. I learned that presenting a writing process also requires an argument: I need to show readers how particular changes represent growth.</p>
+        <p>The skill I developed most through revising Project 1 was using research to complicate an argument. My original essay focused on how incomplete labels can encourage exaggerated expectations of effectiveness. Another source repeating that concern would have added evidence, but the revision needed to give readers something else to consider. I began asking whether the relationship between marketing and purchasing decisions was more complicated than my original emphasis suggested. This required me to remain open to a finding that could qualify my position while still contributing to the larger investigation.</p>
+        <p>That skill appears in the two paragraphs I added after the discussion of claims about excluded ingredients. My discussion of Wolf et al. (2026) separates a product’s appeal from its perceived effectiveness. This distinction allowed me to develop a new question about how labels influence “what shoppers count as quality.” I illustrate the idea with a hypothetical shopper who prefers a moisturizer for its advertised environmental qualities without expecting it to relieve dryness more effectively. The example helped me recognize that a purchasing preference might reflect a reasonable personal priority. A decision influenced by marketing does not, by itself, show that the consumer misunderstood how well the product would work.</p>
+        <p>This addition broadened the essay’s argument about transparency. If consumers consider several kinds of benefits, clear communication needs to help them understand which benefit a claim concerns. The new discussion therefore affects what I ask companies to explain. It gives the source a purpose beyond appearing in the reference list and shows how research can lead to a more specific recommendation. Each promise needs evidence relevant to what it actually offers the consumer.</p>
+        <p>Working through the revision sharpened my ability to distinguish a study’s findings from my interpretation. I had to keep perceptions and purchase intentions separate from actual environmental benefits, product performance, and purchases. I also needed a clear transition between the new perspective and the essay’s existing discussion of labeling. Placing the addition beside related claims helped it become part of the argument. I preserved my original introduction and existing wording while developing this connection. The revision taught me to judge an addition by how it changes the reasoning readers encounter, rather than by how much longer it makes the draft.</p>
+        <p>Across the three projects, I also became more deliberate about composing for the reader’s next step. In the essay, that step is understanding a distinction supported by research. On Instagram, it is remembering a question while shopping. The Substack gives readers room to examine an example, while the letter asks people with industry responsibilities to consider a practical change. The portfolio then asks readers to recognize the relationship between those choices. Thinking about these different purposes helped me decide what needed explanation, what could be condensed, and where an example would be more useful than another general statement.</p>
+        <p>I expect to use this approach in chemical engineering and cosmetic formulation, where a promising ingredient, a finished product, and a consumer’s priorities may raise different questions. When evaluating a formula or explaining a design decision, I will need to identify what testing establishes and which conclusions still require support. My experience in beauty retail also makes this skill relevant to conversations with consumers. Someone asking about a product may care about effectiveness, ingredient preferences, or environmental considerations, and those concerns deserve different explanations. I want to carry forward the habit of asking what a claim means, what evidence supports it, and what the person receiving the information needs to understand.</p>
+      </div>
+          <p class="signoff">Sincerely,<br>Anna-Mariya Kvashchuk</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="block" id="revision">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Revised Project</h2>
+      <p>Project 1, the investigative field essay, globally revised for this portfolio: its purpose, thesis, organization, and evidence, then edited and polished at the sentence level.</p>
+    </div>
+      <article class="work" id="essay">
+        <dl class="label">
+          <dt>Genre</dt><dd>Investigative field essay</dd>
+          <dt>Reader</dt><dd>Academic</dd>
+          <dt>Format</dt><dd>APA 7</dd>
+          <dt>Original</dt><dd>Oct 4, 2026</dd>
+          <dt>Revised</dt><dd>Dec 2026</dd>
+          <dt>Length</dt><dd>2,230 words</dd>
+          <dt>Sources</dt><dd>7</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Beyond the Label</h4>
+          <p class="sub">How Skincare Marketing Claims Shape Consumer Perceptions and Purchasing Decisions</p>
+          <p class="desc">Argues that a skincare claim can be literally accurate and still lead buyers to assume more than the evidence supports. The essay works through regulation, vague terms like “natural” and “hypoallergenic,” precise-sounding percentages, and the difference between a studied ingredient and a tested product, then proposes what transparent labeling could look like. The revision adds a counterpoint: some shoppers choose a product for its environmental image rather than for expected results.</p>
+          <span class="status">Revised Dec 2026 · additions highlighted, sentence edits underlined</span>
+          <div class="changes">
+            <h5>What I changed and why</h5>
+            <p>For my global revision, I expanded my argument beyond how skincare labels influence perceptions of effectiveness to consider how they shape what consumers value in a product. I incorporated Wolf et al. (2026) to explore how environmental associations may influence purchasing decisions independently of expected skincare results. For example, someone might choose a moisturizer because of its advertised environmental qualities without expecting it to relieve dryness more effectively. This introduces a counterpoint to my original argument by recognizing that purchasing decisions may reflect personal priorities rather than a misunderstanding of product performance.</p>
+          </div>
+          <details>
+            <summary>Read the revised essay <span class="wc">2,230 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="r-title">Beyond the Label: How Skincare Marketing Claims Shape Consumer Perceptions and Purchasing Decisions</p>
+<p class="r-meta">Anna-Mariya Kvashchuk<br>Department of Chemical Engineering, Florida State University<br>ENC2135: Research, Genre, and Context<br>Ali Cardelli<br>October 4th, 2026</p>
+<div class="indent">
+<p>A shopper comparing two skincare products may see words such as “clinically tested,” “dermatologist recommended,” “natural,” <span class="edit" title="Edited in revision">“</span>non-comedogenic,” or “10% active complex.” These statements look informative because they borrow the language of medicine and research. They can make one serum appear safer, stronger, or more scientific than another before the shopper has read the ingredient list. However, the label usually does not explain what was tested, how many people participated, whether the percentage refers to an effective ingredient or a larger mixture, or whether the finished product was studied at all. The problem is therefore more complicated than a company simply printing a false statement. A claim may be literally accurate and still encourage consumers to assume more than the evidence supports. Investigating skincare marketing requires asking not only whether the statement is true, but also what information has been left out and what conclusion the wording invites a buyer to reach.</p>
+<p>Research labels, ingredients, regulation, and consumer behavior points to the same larger concern. Skincare marketing can create an exaggerated impression of effectiveness when it presents scientific-sounding language without enough context for consumers to evaluate it. The evidence does not show that every cosmetic claim is false or that every advertised ingredient is ineffective. Instead, it shows a gap between what a label says and what a consumer may reasonably think it proves. Terms with unclear standards, percentages without explanations, and evidence about an ingredient rather than a finished formula can all contribute to that gap. Among skincare consumers, misleading or incomplete product labeling can exaggerate perceptions of efficacy and shape purchasing decisions by making products appear more scientifically supported than they are, whereas transparent, evidence-based labeling gives consumers the context needed to judge effectiveness and make informed purchases.</p>
+<p>The regulatory setting helps explain why so much interpretation is placed on the consumer. The U.S. Food and Drug Administration (FDA, n.d.) states that the cosmetic labeling does not need its approval before a product is sold and that the information on labels “must be truthful and not misleading” (para. 2). (A product marketed as treating disease or affecting the structure <span class="edit" title="Edited in revision">or</span> function of the body may instead be regulated as a drug.) The Federal Trade Commission oversees advertising claims, while the FDA is responsible for cosmetic labeling claims. These rules establish boundaries, but they do not mean that the agency has reviewed every statement on every moisturizer or serum. The quoted standard prohibits deception, yet it does not provide advance confirmation of each cosmetic claim. A product’s presence on a store shelf is therefore not evidence that the government confirmed its promised benefits. This is one of the most important misunderstandings around cosmetic labels: regulation exists, yet premarket approval of ordinary cosmetic claims generally does not.</p>
+<p>That distinction changes how a consumer should read scientific language. If a label says that a product is “clinically tested,” the phrase may describe a real test, but the words alone reveal almost nothing about the test’s quality.<span class="edit" title="Edited in revision"> The</span> study might measure short-term hydration rather than the long-term change pictured in an advertisement. It might rely on participants’ opinions rather than an objective instrument, or it might lack a comparison group. None of these possibilities automatically make the claim dishonest. Still, without the sample size, duration, method, and measured outcome, the consumer cannot determine how much confidence the statement deserves. A rule against misleading claims is necessary, but truthfulness should also be considered in relation to context. A technically correct fragment of information may function persuasively because the missing details are exactly what would limit its meaning.</p>
+<p>A systematic review of research published from 1985 through 2017 examined familiar over-the-counter terms such as <span class="edit" title="Edited in revision">“</span>fragrance-free,” “hypoallergenic,” “non-comedogenic,” and “oil-free.” The terms lacked uniform definitions and varied in clinical usefulness. The authors also caution that products described as natural are “not necessarily safer or less irritating” (Boozalis &amp; Patel, 2018, p. 841). That short statement challenges a common shortcut in skincare marketing. Consumers may treat “natural” as evidence of gentleness even though the word describes an origin or brand identity more readily than a predictable skin response. Likewise, a reassuring term such as “hypoallergenic” can sound like a guarantee when it may only communicate a general intention to reduce common allergens. The wording can be accurate as a description and still encourage a broader safety conclusion that the label does not establish.</p>
+<p>“Free-form” claims work in a related way. Highlighting the absence of parabens, oil, fragrance, alcohol, or another ingredient can be useful to someone who has a specific sensitivity. The problem arises when absence is presented as evidence that the whole product is safer for everyone. A “paraben-free” or “oil-free” label may be factually correct, but its placement can still encourage buyers to treat absence as proof of <span class="edit" title="Edited in revision">superior</span> safety. The substitute ingredient and the complete formula then receive less attention. In this way, the claim directs consumers toward what is missing rather than toward how the product performs. Marketing reduces a complex safety or efficacy question to a single, quickly recognized one.</p>
+<p class="added-tag">Added in revision</p>
+<p class="added">Consumer responses to labeling also complicate the assumption that a product’s appeal depends entirely on its perceived effectiveness. Wolf et al. (2026) found that ingredient claims were associated with greater perceived environmental friendliness, product liking, and purchase intention than effectiveness claims, without a statistically significant difference in perceived effectiveness (<span class="edit" title="Edited in revision">Web</span> Appendix D, Table W22). This suggests that a label can increase a product’s appeal through its environmental image even when expectations of performance do not improve. The findings concern perceptions and intentions, so they don’t establish actual environmental benefits or purchases.</p>
+<p class="added">This introduces a different way that marketing may shape a skincare decision: it can influence what shoppers count as quality. For example, someone might prefer a moisturizer for an advertised environmental commitment without expecting it to relieve dryness more effectively. That preference may reflect a reasonable personal priority. The concern is whether the packaging makes clear which benefit its evidence supports. An ingredient description, an environmental promise, and a demonstrated skin benefit answer different questions.</p>
+<p>A recent study of actual packaging shows how widespread these cues are. Researchers examined 110 antiaging, facial care, body care, and sun-protection products from 13 leading brands in Brazil. Efficacy claims appeared on 98.2% of the products, while 97.3% named active ingredients or technologies and 78.2% included safety claims (Vendruscolo et al., 2025). The numbers do not prove that the claims were false. In fact, many claims were consistent with scientific methods and regulations. What stood out was the frequency of vague or insufficiently contextualized phrases such as “natural origin,” “safe,” and “clinically tested.” The study makes the issue visible at the level where consumers encounter it: on packaging designed to communicate quickly. Nearly every product promised some form of effectiveness, yet the information needed to evaluate those promises was uneven.</p>
+<p>Numerical claims can appear especially convincing because a percentage looks exact. The appearance of precision can discourage further questioning even when the surrounding explanation is limited. Yet a number has little meaning without knowing what was measured, when it was measured, and against what comparison. An increase in hydration after one application is different from a lasting improvement in the skin barrier. A change reported by participants is different from a change measured with an instrument. The label may not have room for a full research report, but it could direct consumers to accessible information about the test. Without context, precision becomes part of the advertisement rather than a transparent account of evidence.</p>
+<p>The packaging researchers describe many cosmetic claims as “marked by linguistic ambiguity, strategic marketing language, and a lack of standardization” (Vendruscolo et al., 2025, Conclusion section, para. 1). This wording is important because it identifies a communication problem without automatically accusing every company of dishonesty. The researchers analyzed public claims but did not conduct laboratory testing on the products or review manufacturer’s private safety and efficacy files. Consequently, unclear wording cannot be treated as proof that a formula fails. A company may possess evidence that cannot fit on a package, and a short phrase may summarize a legitimate study. At the same time, evidence that consumers cannot inspect does not help <span class="edit" title="Edited in revision">them</span> judge the claim at the moment of purchase. The fairest conclusion is not that vague wording always hides an ineffective product. It is that the burden of interpretation remains with the buyer even when the information needed for that interpretation is unavailable.</p>
+<p>The difference between an ingredient and a finished formulation creates another source of confusion. An advertisement may name an ingredient that has been studied and then allow the reputation of that ingredient to stand in for evidence about the product. One review evaluated five common cosmeceutical ingredients by asking whether each could penetrate the skin, whether it had a known biochemical mechanism, and whether clinical studies supported its effects (Levin &amp; Momin, 2010). The conclusions were not uniform. Much of the discussion surrounding cosmetic retinoids relied on evidence about retinoic acid, while clinical evidence for retinol and retinaldehyde was more limited at the time. <span class="edit" title="Edited in revision">Kinetin</span> had laboratory evidence, but proof of antiaging effects in people remained uncertain (Levin &amp; Momin, 2010). Niacinamide came close to meeting the review’s scientific standards. An ingredient list can therefore identify what a formula contains without establishing what that particular formula can accomplish.</p>
+<p>Consumer behavior explains why these distinctions matter at the point of purchase. A survey of 150 university students found positive relationships between purchase intention and brand awareness, brand associations, perceived quality, and brand loyalty (Lee et al., 2019). The researchers concluded that "perceived quality is the most significant factor in influencing consumers’ purchase intentions” (Lee et al., 2019, p. 161). The study does not prove that misleading labels directly caused purchases, and its convenience sample limits generalization. Still, the finding shows why scientific language and ingredient claims can be persuasive when a shopper cannot personally verify a formula’s performance.</p>
+<p>Taken together, the research does not support blaming only careless consumers or dishonest companies. Shoppers cannot measure ingredient penetration, stability, or long-term results while standing in a store. Companies also cannot fit an entire research report on a package. The problem is that labels often emphasize the easier information to sell, whether it be: an ingredient name, a percentage, or a medical sounding phrase, while leaving out the qualifications that give the evidence meaning. A claim may summarize legitimate research, but that research cannot guide an informed decision if consumers cannot tell what was studied or how closely the study matches the product they are buying.</p>
+<p>Transparent labeling could reduce this gap without eliminating marketing. <span class="added-inline" title="Added in revision">The distinction raised by Wolf et al. (2026) suggests that transparency should address environmental promises alongside claims about skincare effectiveness. A shopper may reasonably prioritize environmental considerations, but the label should explain what supports that promise without implying an additional skin benefit.</span> <span class="added-inline" title="Added in revision">Claims</span> should make clear whether the evidence concerns an ingredient or the finished formulation. Numerical and clinical claims should also provide basic context, such as the study length, number of participants, comparison, and type of measurement. A short label could direct consumers to a web page or QR code containing an understandable study summary. Terms such as “clinically tested” would become more useful if they stated what the test established. <span class="added-inline" title="Added in revision">Additionally, environmental claims would need explanations relevant to their specific promises, such as whether they concern the packaging or the product itself.</span> Consumers could then ask whether a percentage describes one active ingredient or a mixture, whether the outcome was measured objectively, and whether a “free-form” claim addresses a real personal sensitivity.</p>
+<p>The main pattern in this investigation is that skincare marketing often persuades through incomplete certainty. Scientific words, exact numbers, and recognized ingredients may communicate real information, but they can also hide the distance between a promising component and a proven product. The solution is not to reject skincare science or assume that every claim is dishonest. Labels should show where scientific evidence ends and marketing inference begins. When that boundary is visible, consumers can evaluate efficacy more accurately and make purchasing decisions based on evidence rather than on the appearance of evidence.</p>
+</div>
+<h5 class="refs-title">References</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. Journal of Dermatological Treatment, 29(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="ref">Lee, J. E., Goh, M. L., &amp; Mohd Noor, M. N. B. (2019). Understanding purchase intention of university students towards skin care products. PSU Research Review, 3(3), 161-178. <a href="https://doi.org/10.1108/PRR-11-2018-0031">https://doi.org/10.1108/PRR-11-2018-0031</a></p>
+<p class="ref">Levin, J., &amp; Momin, S. B. (2010). How much do we really know about our favorite cosmeceutical ingredients?. The Journal of clinical and aesthetic dermatology, 3(2), 22–41. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/">https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/</a></p>
+<p class="ref">Nguyen, J.K., Masub, N., &amp; Jagdeo, J. (2020). Bioactive ingredients in Korean cosmeceuticals: Trends and research evidence. Journal of Cosmetic Dermatology. 19(7), 1555-1569. <a href="https://doi.org/10.1111/jocd.13344">https://doi.org/10.1111/jocd.13344</a></p>
+<p class="ref">U.S. Food and Drug Administration. (n.d.). Cosmetics labeling claims. <a href="https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims">https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims</a></p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. Dermatological Reviews, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+<p class="ref">Wolf, C., Krause, F., &amp; Henkel, S. (2026). Is the cleanser really ‘clean’? introducing and assessing a front-of-package labeling framework on effectiveness and ingredient claims. Journal of Public Policy &amp; Marketing, 45(1), 70-86. <a href="https://doi.org/10.1177/07439156251351567">https://doi.org/10.1177/07439156251351567</a></p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Compare with the original <span class="wc">Oct 4 · 1,963 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="r-title">Beyond the Label: How Skincare Marketing Claims Shape Consumer Perceptions and Purchasing Decisions</p>
+<p class="r-meta">Anna-Mariya Kvashchuk<br>Department of Chemical Engineering, Florida State University<br>ENC2135: Research, Genre, and Context<br>Ali Cardelli<br>October 4th, 2026</p>
+<div class="indent">
+<p>A shopper comparing two skincare products may see words such as “clinically tested,” “dermatologist recommended,” “natural,” non-comedogenic,” or “10% active complex.” These statements look informative because they borrow the language of medicine and research. They can make one serum appear safer, stronger, or more scientific than another before the shopper has read the ingredient list. However, the label usually does not explain what was tested, how many people participated, whether the percentage refers to an effective ingredient or a larger mixture, or whether the finished product was studied at all. The problem is therefore more complicated than a company simply printing a false statement. A claim may be literally accurate and still encourage consumers to assume more than the evidence supports. Investigating skincare marketing requires asking not only whether the statement is true, but also what information has been left out and what conclusion the wording invites a buyer to reach.</p>
+<p>Research labels, ingredients, regulation, and consumer behavior points to the same larger concern. Skincare marketing can create an exaggerated impression of effectiveness when it presents scientific-sounding language without enough context for consumers to evaluate it. The evidence does not show that every cosmetic claim is false or that every advertised ingredient is ineffective. Instead, it shows a gap between what a label says and what a consumer may reasonably think it proves. Terms with unclear standards, percentages without explanations, and evidence about an ingredient rather than a finished formula can all contribute to that gap. Among skincare consumers, misleading or incomplete product labeling can exaggerate perceptions of efficacy and shape purchasing decisions by making products appear more scientifically supported than they are, whereas transparent, evidence-based labeling gives consumers the context needed to judge effectiveness and make informed purchases.</p>
+<p>The regulatory setting helps explain why so much interpretation is placed on the consumer. The U.S. Food and Drug Administration (FDA, n.d.) states that the cosmetic labeling does not need its approval before a product is sold and that the information on labels “must be truthful and not misleading” (para. 2). (A product marketed as treating disease or affecting the structure of function of the body may instead be regulated as a drug.) The Federal Trade Commission oversees advertising claims, while the FDA is responsible for cosmetic labeling claims. These rules establish boundaries, but they do not mean that the agency has reviewed every statement on every moisturizer or serum. The quoted standard prohibits deception, yet it does not provide advance confirmation of each cosmetic claim. A product’s presence on a store shelf is therefore not evidence that the government confirmed its promised benefits. This is one of the most important misunderstandings around cosmetic labels: regulation exists, yet premarket approval of ordinary cosmetic claims generally does not.</p>
+<p>That distinction changes how a consumer should read scientific language. If a label says that a product is “clinically tested,” the phrase may describe a real test, but the words alone reveal almost nothing about the test’s quality.The study might measure short-term hydration rather than the long-term change pictured in an advertisement. It might rely on participants’ opinions rather than an objective instrument, or it might lack a comparison group. None of these possibilities automatically make the claim dishonest. Still, without the sample size, duration, method, and measured outcome, the consumer cannot determine how much confidence the statement deserves. A rule against misleading claims is necessary, but truthfulness should also be considered in relation to context. A technically correct fragment of information may function persuasively because the missing details are exactly what would limit its meaning.</p>
+<p>A systematic review of research published from 1985 through 2017 examined familiar over-the-counter terms such as fragrance-free,” “hypoallergenic,” “non-comedogenic,” and “oil-free.” The terms lacked uniform definitions and varied in clinical usefulness. The authors also caution that products described as natural are “not necessarily safer or less irritating” (Boozalis &amp; Patel, 2018, p. 841). That short statement challenges a common shortcut in skincare marketing. Consumers may treat “natural” as evidence of gentleness even though the word describes an origin or brand identity more readily than a predictable skin response. Likewise, a reassuring term such as “hypoallergenic” can sound like a guarantee when it may only communicate a general intention to reduce common allergens. The wording can be accurate as a description and still encourage a broader safety conclusion that the label does not establish.</p>
+<p>“Free-form” claims work in a related way. Highlighting the absence of parabens, oil, fragrance, alcohol, or another ingredient can be useful to someone who has a specific sensitivity. The problem arises when absence is presented as evidence that the whole product is safer for everyone. A “paraben-free” or “oil-free” label may be factually correct, but its placement can still encourage buyers to treat absence as proof of superiority safety. The substitute ingredient and the complete formula then receive less attention. In this way, the claim directs consumers toward what is missing rather than toward how the product performs. Marketing reduces a complex safety or efficacy question to a single, quickly recognized one.</p>
+<p>A recent study of actual packaging shows how widespread these cues are. Researchers examined 110 antiaging, facial care, body care, and sun-protection products from 13 leading brands in Brazil. Efficacy claims appeared on 98.2% of the products, while 97.3% named active ingredients or technologies and 78.2% included safety claims (Vendruscolo et al., 2025). The numbers do not prove that the claims were false. In fact, many claims were consistent with scientific methods and regulations. What stood out was the frequency of vague or insufficiently contextualized phrases such as “natural origin,” “safe,” and “clinically tested.” The study makes the issue visible at the level where consumers encounter it: on packaging designed to communicate quickly. Nearly every product promised some form of effectiveness, yet the information needed to evaluate those promises was uneven.</p>
+<p>Numerical claims can appear especially convincing because a percentage looks exact. The appearance of precision can discourage further questioning even when the surrounding explanation is limited. Yet a number has little meaning without knowing what was measured, when it was measured, and against what comparison. An increase in hydration after one application is different from a lasting improvement in the skin barrier. A change reported by participants is different from a change measured with an instrument. The label may not have room for a full research report, but it could direct consumers to accessible information about the test. Without context, precision becomes part of the advertisement rather than a transparent account of evidence.</p>
+<p>The packaging researchers describe many cosmetic claims as “marked by linguistic ambiguity, strategic marketing language, and a lack of standardization” (Vendruscolo et al., 2025, Conclusion section, para. 1). This wording is important because it identifies a communication problem without automatically accusing every company of dishonesty. The researchers analyzed public claims but did not conduct laboratory testing on the products or review manufacturer’s private safety and efficacy files. Consequently, unclear wording cannot be treated as proof that a formula fails. A company may possess evidence that cannot fit on a package, and a short phrase may summarize a legitimate study. At the same time, evidence that consumers cannot inspect does not help the judge the claim at the moment of purchase. The fairest conclusion is not that vague wording always hides an ineffective product. It is that the burden of interpretation remains with the buyer even when the information needed for that interpretation is unavailable.</p>
+<p>The difference between an ingredient and a finished formulation creates another source of confusion. An advertisement may name an ingredient that has been studied and then allow the reputation of that ingredient to stand in for evidence about the product. One review evaluated five common cosmeceutical ingredients by asking whether each could penetrate the skin, whether it had a known biochemical mechanism, and whether clinical studies supported its effects (Levin &amp; Momin, 2010). The conclusions were not uniform. Much of the discussion surrounding cosmetic retinoids relied on evidence about retinoic acid, while clinical evidence for retinol and retinaldehyde was more limited at the time. Kenetin had laboratory evidence, but proof of antiaging effects in people remained uncertain (Levin &amp; Momin, 2010). Niacinamide came close to meeting the review’s scientific standards. An ingredient list can therefore identify what a formula contains without establishing what that particular formula can accomplish.</p>
+<p>Consumer behavior explains why these distinctions matter at the point of purchase. A survey of 150 university students found positive relationships between purchase intention and brand awareness, brand associations, perceived quality, and brand loyalty (Lee et al., 2019). The researchers concluded that "perceived quality is the most significant factor in influencing consumers’ purchase intentions” (Lee et al., 2019, p. 161). The study does not prove that misleading labels directly caused purchases, and its convenience sample limits generalization. Still, the finding shows why scientific language and ingredient claims can be persuasive when a shopper cannot personally verify a formula’s performance.</p>
+<p>Taken together, the research does not support blaming only careless consumers or dishonest companies. Shoppers cannot measure ingredient penetration, stability, or long-term results while standing in a store. Companies also cannot fit an entire research report on a package. The problem is that labels often emphasize the easier information to sell, whether it be: an ingredient name, a percentage, or a medical sounding phrase, while leaving out the qualifications that give the evidence meaning. A claim may summarize legitimate research, but that research cannot guide an informed decision if consumers cannot tell what was studied or how closely the study matches the product they are buying.</p>
+<p>Transparent labeling could reduce this gap without eliminating marketing. A claim should make clear whether the evidence concerns an ingredient or the finished formulation. Numerical and clinical claims should also provide basic context, such as the study length, number of participants, comparison, and type of measurement. A short label could direct consumers to a web page or QR code containing an understandable study summary. Terms such as “clinically tested” would become more useful if they stated what the test established. Consumers could then ask whether a percentage describes one active ingredient or a mixture, whether the outcome was measured objectively, and whether a “free-form” claim addresses a real personal sensitivity.</p>
+<p>The main pattern in this investigation is that skincare marketing often persuades through incomplete certainty. Scientific words, exact numbers, and recognized ingredients may communicate real information, but they can also hide the distance between a promising component and a proven product. The solution is not to reject skincare science or assume that every claim is dishonest. Labels should show where scientific evidence ends and marketing inference begins. When that boundary is visible, consumers can evaluate efficacy more accurately and make purchasing decisions based on evidence rather than on the appearance of evidence.</p>
+</div>
+<h5 class="refs-title">References</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. Journal of Dermatological Treatment, 29(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="ref">Lee, J. E., Goh, M. L., &amp; Mohd Noor, M. N. B. (2019). Understanding purchase intention of university students towards skin care products. PSU Research Review, 3(3), 161-178. <a href="https://doi.org/10.1108/PRR-11-2018-0031">https://doi.org/10.1108/PRR-11-2018-0031</a></p>
+<p class="ref">Levin, J., &amp; Momin, S. B. (2010). How much do we really know about our favorite cosmeceutical ingredients?. The Journal of clinical and aesthetic dermatology, 3(2), 22–41. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/">https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/</a></p>
+<p class="ref">Nguyen, J.K., Mashup, N., &amp; Jadeo, J. (2020). Bioactive ingredients in Korean cosmeceuticals: Trends and research evidence. Journal of Cosmetic Dermatology. 19(7), 1555-1569. <a href="https://doi.org/10.1111/jocd.13344">https://doi.org/10.1111/jocd.13344</a></p>
+<p class="ref">U.S. Food and Drug Administration. (n.d.). Cosmetics labeling claims. <a href="https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims">https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims</a></p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. Dermatological Reviews, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+  </div>
+</section>
+
+<section class="block" id="artifacts">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Artifacts</h2>
+      <p>Pieces from the semester that show how the writing developed: evaluating sources, reflecting on process, and planning for an audience.</p>
+    </div>
+      <article class="work" id="free-write">
+        <dl class="label">
+          <dt>Genre</dt><dd>Reflective free write</dd>
+          <dt>Reader</dt><dd>Instructor</dd>
+          <dt>Dated</dt><dd>Oct 2026</dd>
+          <dt>Length</dt><dd>564 words</dd>
+          <dt>Shows</dt><dd>Reflecting on process</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Post-Essay Free Write</h4>
+          <p class="sub">Looking back on Project 1</p>
+          <p class="desc">What made it into the essay and what didn’t, what dermatology and consumer research sound like from the inside, and the time-management lesson behind “lose sleep for your future peace.”</p>
+          <details>
+            <summary>Read the free write <span class="wc">564 words</span></summary>
+            <div class="reader"><div class="inner indent">
+<p>Over the course of completing Project 1, I further developed my research, evidence, and writing skills. When preparing for the essay, I went through dozens of articles (mainly peer reviewed) and albeit on topic not all made it through. They either were too outdated, out of my field of research (i.g. There was a peer reviewed article I considered including that looked at consumer purchases in skincare/cosmetics based on social media effect in Saudi Arabia; but as you guessed it, it didn’t end up getting used as it wasn’t directly based on my topic and it would’ve been too broad of a scope for my topic), or repeating evidence said in other peer reviews.</p>
+<p class="q">If you could talk to the version of yourself before this project, what advice would you give them?</p>
+<p>If I could talk to my past self before this project I’d leave them with the following words of wisdom: lose sleep for your future peace. Throughout the duration of the project I consciously partook in more than I can chew, with the rationale that I’d just learn how to chew faster or more. This gravely hindered me as I wasn’t able to submit my first and second draft on time and instead chose to finish the essay and just submit the completed version after many revisions. Thankfully, I feel as though writing is a strong (albeit time-consuming) skill that I have, therefore I’m not as worried about the quality of my writing as I am about my poor time management throughout the past two weeks.</p>
+<p class="q">What did you learn about the discourse in your field?</p>
+<p>Albeit not my direct fields, I learned about dermatologist and consumer analyst discourse on skincare efficacy and consumer purchasing decisions, respectively. There isn’t one standard way of correctly measuring a product’s efficacy as some ingredients work short-term (such as heartleaf to soothe the skin and ease redness) or long-term (such as retinoids and retanoids). Therefore, within said field, there is a lot of discourse even in peer reviewed articles on certain ingredients and their effect on the general public’s skin (please note the distinction between individual’s skin and general public). On the flip side, consumer analyst discourse remained largely the same with purchasing decisions ultimately circling back to several key factors such as (but not limited to): aesthetics, marketing, perceived efficacy, and social media influence.</p>
+<p class="q">How do you feel like this project reinforced or challenged your existing ideas about writing and the writing process?</p>
+<p>This project was fun to write about as it pertained to a topic I’m passionate about, but I feel as though I didn’t do it enough justice. I wanted to write more and include other information I found, however I had so much written that I had to shorten my last few paragraphs (including conclusion).</p>
+<p class="q">Name one: success, challenge, and opportunity you faced while completing this project.</p>
+<p>While completing this project, I successfully wrote about the data gathered in a cohesive and persuasive manner. I also used a lot of examples, which hopefully made it easier for individuals reading it to understand and follow the rhetoric presented. However, I mainly faced challenges in time management. (This I attribute to my over-ambition and over-estimation of time.) As I head into the next project, I’m going to prioritize time management as I feel as though my skills are pretty leveled in the other spheres.</p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+      <article class="work" id="bibliography">
+        <dl class="label">
+          <dt>Genre</dt><dd>Annotated bibliography</dd>
+          <dt>Reader</dt><dd>Academic</dd>
+          <dt>Format</dt><dd>APA 7</dd>
+          <dt>Dated</dt><dd>Sept 2026</dd>
+          <dt>Length</dt><dd>978 words</dd>
+          <dt>Sources</dt><dd>6</dd>
+          <dt>Drafts</dt><dd>Draft 1 → final</dd>
+          <dt>Shows</dt><dd>Evaluating sources</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Annotated Bibliography</h4>
+          <p class="sub">Beyond the Label: How Skincare Marketing Claims Shape Consumer Perceptions and Purchasing Decisions</p>
+          <p class="desc">Six sources, each summarized and weighed for credibility and limits, and each placed in conversation with the others. This is where the research question took shape.</p>
+          <details>
+            <summary>Read the bibliography <span class="wc">978 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="r-title">Beyond the Label: How Skincare Marketing Claims Shape Consumer Perceptions and Purchasing Decisions</p>
+<p class="r-meta">Anna-Mariya Kvashchuk<br>Department of Chemical Engineering, Florida State University<br>ENC2135: Research, Genre, and Context<br>Ali Cardelli<br>September 6, 2026</p>
+<h5 class="refs-title">Annotated Bibliography</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. Journal of Dermatological Treatment, 29(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="annot">Terms such as “hypoallergenic,” “non-comedogenic,” and “fragrance-free” can sound reassuring without clearly explaining what consumers should expect. Boozailis and Patel examined the clinical usefulness of these and other marketing terms through a systematic review. They found that the terms varied in clinical usefulness and that products labeled “natural” were not necessarily safer or less irritating. Their review will help me introduce the difference between a label’s wording and its practical meaning. The article is credible because it is a peer-reviewed systematic review written by researchers affiliated with John Hopkins University. However, its primary limitation is that the search ends in 2017, so its conclusions need to be considered alongside newer research and guidance. Vendruscolo et al. (2025) extends this discussion by examining claims on actual packaging, while the FDA source explains the regulatory responsibilities surrounding those claims.</p>
+<p class="ref">Lee, J. E., Goh, M. L., &amp; Mohd Noor, M. N. B. (2019). Understanding purchase intention of university students towards skin care products. PSU Research Review, 3(3), 161-178. <a href="https://doi.org/10.1108/PRR-11-2018-0031">https://doi.org/10.1108/PRR-11-2018-0031</a></p>
+<p class="annot">Lee et al. found that perceived quality was the strongest factor associated with skincare purchase intentions among the factors they examined. Their questionnaire study at a private Malaysian university also considered brand awareness, brand associations, and brand loyalty. This finding is relevant to my topic because it explains why consumers’ impressions of a product deserve attention when discussing marketing claims. The article’s peer-reviewed publication and description of its sampling and statistical methods support its credibility. Its convenience sample limits generalization, however, purchase intentions do not establish what participants usually bought. Therefore, I will use the study to explain consumer perceptions of skincare quality and effectiveness without suggesting that misleading labels cause purchases. Whereas Boozalis and Patel (2018) and Vendruscolo et al. (2025) focus on marketing language, this article provides a perspective on the purchasing intentions that make such language worth investigating.</p>
+<p class="ref">Levin, J., &amp; Momin, S. B. (2010). How much do we really know about our favorite cosmeceutical ingredients?. The Journal of clinical and aesthetic dermatology, 3(2), 22–41. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/">https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/</a></p>
+<p class="annot">To evaluate the scientific basis of ingredient claims, Levin and Momin considered skin penetration, biological mechanisms, and clinical effectiveness. Their review of five common cosmeceutical ingredients found differences in the evidence supporting their use. I can apply this framework when explaining why an ingredient’s presence or advertised percentage alone cannot establish a finished product’s effectiveness. Although the review appears in a peer-reviewed clinical journal and refers to supporting studies, its 2010 publication date means it does not account for later findings. (Levin’s disclosed industry consultation relationship also deserves consideration when assessing the source.) Nguyen et al. (2020) offers a newer comparison involving Korean skincare ingredients. Read together, the reviews help distinguish evidence about ingredients from evidence about finished formulations.</p>
+<p class="ref">Nguyen, J.K., Mashup, N., &amp; Jadeo, J. (2020). Bioactive ingredients in Korean cosmeceuticals: Trends and research evidence. Journal of Cosmetic Dermatology. 19(7), 1555-1569. <a href="https://doi.org/10.1111/jocd.13344">https://doi.org/10.1111/jocd.13344</a></p>
+<p class="annot">Research on Korean skincare ingredients provides a useful balance to sources that emphasize problems with cosmetic marketing. Nguyen et al. reviewed laboratory, animal, and clinical studies on ingredients such as snail mucin and plant extracts, describing potential benefits while identifying areas needing further research. Their findings will help me avoid treating every advertised ingredient as ineffective simply because some claims are unclear. The authors’ dermatology affiliations and publications in a peer-reviewed journal support the review’s credibility. Still, findings from different study types cannot automatically be applied to finished consumer products. Like Levin and Momon (2010), the authors examine the evidence behind ingredients, but their focus brings another skincare marketing into discussion.</p>
+<p class="ref">U.S. Food and Drug Administration. (n.d.). Cosmetics labeling claims. <a href="https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims">https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-claims</a></p>
+<p class="annot">The FDA guidance establishes the regulatory background for the labeling concerns discussed throughout my essay. It explains that cosmetic claims must be truthful and not misleading, even though labels do not require FDA approval before products enter the market. The page also distinguishes cosmetic claims from claims that make products drugs and identifies the Federal Trade Commission’s role in advertising oversight. Because this information comes directly from the agency responsible for cosmetic labeling oversight, it is authoritative for explaining those responsibilities. I will use it to clarify why market availability should not be mistaken for prior approval of a claim. This guidance connects to Boozalis and Patel (2018) and Vendruscolo et al. (2025) by explaining the legal obligations relevant to the communication problems they discuss.</p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. Dermatological Reviews, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+<p class="annot">Vendruscolo, Bagatin, and Leonardi examined the labeling claims of 110 cosmetic products from 13 major brands. They found that claims concerning effectiveness and active ingredients appeared on nearly all the products, but terms such as “clinically tested,” “natural,” and “safe” were frequently vague or lacked information about the methods used to support them. The authors argue that clearer and more standardized language would help consumers make informed purchasing decisions. This source is useful to my topic as it provides direct evidence that skincare labels can use scientific-sounding language without giving consumers enough context to evaluate a product’s actual effectiveness. Its primary limitation is that the researchers examined products sold in Brazil and did not conduct laboratory testing to verify the products’ formulations. Nevertheless, the article is credible because it is a recent peer-reviewed study written by researchers in pharmacy and dermatology. Additionally, this study complements Lee et al. (2019), which examines factors influencing skincare purchase intentions, and Boozalis and Patel (2018), which evaluates the clinical meaning of common dermatological marketing terms.</p>
+            </div></div>
+          </details>
+          <details>
+            <summary>Compare with Draft 1 <span class="wc">Sept 6 · 282 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="status" style="margin: 0 0 1.4em">Draft 1: 3 sources, 1 annotation → final draft: 6 sources, 6 annotations</p>
+<p class="r-title">Beyond the Label: How Skincare Marketing Claims Shape Consumer Perceptions and Purchasing Decisions</p>
+<p class="r-meta">Anna-Mariya Kvashchuk<br>Department of Chemical Engineering, Florida State University<br>ENC2135: Research, Genre, and Context<br>Ali Cardelli<br>September 6, 2026</p>
+<h5 class="refs-title">References</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. Journal of Dermatological Treatment, 29(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="ref">Lee, J. E., Goh, M. L., &amp; Mohd Noor, M. N. B. (2019). Understanding purchase intention of university students towards skin care products. PSU Research Review, 3(3), 161-178. <a href="https://doi.org/10.1108/PRR-11-2018-0031">https://doi.org/10.1108/PRR-11-2018-0031</a></p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. Dermatological Reviews, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+<p class="annot">Vendruscolo, Bagatin, and Leonardi examined the labeling claims of 110 cosmetic products from 13 major brands. They found that claims concerning effectiveness and active ingredients appeared on nearly all the products, but terms such as “clinically tested,” “natural,” and “safe” were frequently vague or lacked information about the methods used to support them. The authors argue that clearer and more standardized language would help consumers make informed purchasing decisions. This source is useful to my topic as it provides direct evidence that skincare labels can use scientific-sounding language without giving consumers enough context to evaluate a product’s actual effectiveness. Its primary limitation is that the researchers examined products sold in Brazil and did not conduct laboratory testing to verify the products’ formulations. Nevertheless, the article is credible because it is a recent peer-reviewed study written by researchers in pharmacy and dermatology. Additionally, this study complements Lee et al. (2019), which examines factors influencing skincare purchase intentions, and Boozalis and Patel (2018), which evaluates the clinical meaning of common dermatological marketing terms.</p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+      <article class="work" id="proposal">
+        <dl class="label">
+          <dt>Genre</dt><dd>Campaign proposal</dd>
+          <dt>Reader</dt><dd>Instructor</dd>
+          <dt>Format</dt><dd>APA 7</dd>
+          <dt>Dated</dt><dd>Oct 2026</dd>
+          <dt>Length</dt><dd>749 words</dd>
+          <dt>Sources</dt><dd>4</dd>
+          <dt>Shows</dt><dd>Planning for audience and genre</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Proposal for a Skincare Labeling Transparency Campaign</h4>
+          <p class="sub">Purpose, audiences, and genres</p>
+          <p class="desc">Plans how the essay’s findings reach two audiences, FSU students who buy facial skincare and the product and marketing teams at U.S. brands, and explains why each genre fits its reader.</p>
+          <details>
+            <summary>Read the proposal <span class="wc">749 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="r-title">Proposal for a Skincare Labeling Transparency Campaign</p>
+<h5>Purpose &amp; Position</h5>
+<div class="indent">
+<p>My campaign will argue that skincare companies should make product claims easier to evaluate by distinguishing ingredient research from evidence about a finished formula and providing understandable study summaries. Consumers should also question vague scientific language before buying a product. My investigative essay found that terms such as “clinically tested” can appear informative while leaving out what a study actually established. I want to connect how products are developed with how their performance is communicated.</p>
+<p>Boozalis and Patel (2018) examined the uneven clinical usefulness of common marketing terms, while Vendruscolo et al. (2025) identified vague claims on cosmetic packaging. Lee et al. (2019) found that perceived quality was associated with university students’ purchase intentions. Their findings don’t prove that misleading labels caused purchases, but they show why the appearance of scientific support deserves attention. The campaign will encourage informed choices without suggesting that every cosmetic claim is false.</p>
+</div>
+<h5>Intended Audiences</h5>
+<div class="indent">
+<p>The consumer audience will be Florida State University students who buy facial skincare products and use online recommendations when comparing them. I want these students to look for evidence behind a claim before making a purchase. My second audience will be product-development and marketing managers at U.S. skincare brands (that sell specifically serums and moisturizers). These professionals can influence how scientific findings appear on packaging. I will address their need to communicate research clearly while working with limited label space.</p>
+</div>
+<h5>Instagram Post</h5>
+<div class="indent">
+<p>The first genre will be an Instagram post consisting of one graphic and a caption for the student audience. The graphic will catch the user’s attention and essentially highlight that information may be missing, such as what was tested and how results were measured. In the caption, I will briefly explain why ingredient percentages and scientific language don’t establish a finished product’s effectiveness on their own. Readable text and a simply (yet eye-catching) layout will make the post easy to understand while scrolling. The caption will cite the research and direct readers to the Substack article.</p>
+</div>
+<h5>Substack Article</h5>
+<div class="indent">
+<p>For students who want more explanation, I will write a Substack article. It will open with a familiar shopping experience involving a scientific-sounding skincare claim, then explain how a promising ingredient differs from a tested formulation, drawing on Levin and Momin (2010). A clearly labeled hypothetical will show how missing information changed what a shopper can conclude. The article will use an entertaining tone, short sections, and links to research articles so readers can examine the evidence themselves. It will probably end with questions about what was tested, how results were measured, and whether the study involved the product being sold. (Please note the substack contents are subject to change and may reference more pop-culture references than the research article.)</p>
+</div>
+<h5>Formal Letter</h5>
+<div class="indent">
+<p>The third genre will be a formal letter of approximately 300-400 words addressed to product development and marketing managers at a U.S. skincare company. Unlike the consumer materials, this letter will focus on the changes the company can make. It will recommend specifying whether evidence concerns an ingredient or the finished product and offering a webpage or a qr code with an understandable study summary. The summary should identify the length, participant number, and measurement method. I will acknowledge the limits of packaging space and present supplementary information as a practical option. The letter will ask the company to review one product’s claims and identify where clarification is needed.</p>
+<p>These genres will serve different purposes within the same campaign. The instagram post will draw attention to an overlooked question, the Substack article will give consumers enough context to investigate it, and the letter will ask industry professionals to improve the information available. The final materials should leave readers with a specific action they can take, not simply a general warning that skincare marketing can be misleading.</p>
+</div>
+<h5 class="refs-title">References</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. <i>Journal of Dermatological Treatment</i>, <i>29</i>(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="ref">Lee, J. E., Goh, M. L., &amp; Mohd Noor, M. N. B. (2019). Understanding purchase intention of university students towards skin care products. <i>PSU Research Review</i>, 3(3), 161-178. <a href="https://doi.org/10.1108/PRR-11-2018-0031">https://doi.org/10.1108/PRR-11-2018-0031</a></p>
+<p class="ref">Levin, J., &amp; Momin, S. B. (2010). How much do we really know about our favorite cosmeceutical ingredients?. The Journal of clinical and aesthetic dermatology, 3(2), 22–41. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/">https://pmc.ncbi.nlm.nih.gov/articles/PMC2921764/</a></p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. <i>Dermatological Reviews</i>, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+  </div>
+</section>
+
+<section class="block" id="campaign">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Campaign</h2>
+      <p>Project 2 carried the research to new readers through an Instagram carousel, a Substack article, and a formal letter, with a rhetorical rationale explaining each choice. The phrase “clinically tested” runs through all of it. The idea stays the same while the reader, voice, and goal change.</p>
+    </div>
+    <div class="claims">
+      <article class="claim">
+        <span class="eyebrow">Investigative essay</span>
+        <blockquote>If a label says that a product is <mark>“clinically tested,”</mark> the phrase may describe a real test, but the words alone reveal almost nothing about the test’s quality.</blockquote>
+        <dl class="tags">
+          <dt>Reader</dt><dd>Academic</dd>
+          <dt>Voice</dt><dd>Third person, formal</dd>
+          <dt>Goal</dt><dd>Analyze the evidence</dd>
+        </dl>
+        <a class="src" href="#essay">Read the essay</a>
+      </article>
+      <article class="claim">
+        <span class="eyebrow">Substack article</span>
+        <blockquote>Take <mark>“clinically tested.”</mark> If you see that beside a claim about smoother skin, you might naturally connect the two.</blockquote>
+        <dl class="tags">
+          <dt>Reader</dt><dd>FSU students who shop</dd>
+          <dt>Voice</dt><dd>Second person, casual</dd>
+          <dt>Goal</dt><dd>Change how they shop</dd>
+        </dl>
+        <a class="src" href="#substack">Read the article</a>
+      </article>
+      <article class="claim">
+        <span class="eyebrow">Formal letter</span>
+        <blockquote>When someone picks up a serum labeled <mark>“clinically tested,”</mark> they may assume the benefit that caught their attention has been demonstrated.</blockquote>
+        <dl class="tags">
+          <dt>Reader</dt><dd>Product &amp; marketing teams</dd>
+          <dt>Voice</dt><dd>First person, professional</dd>
+          <dt>Goal</dt><dd>Request a specific change</dd>
+        </dl>
+        <a class="src" href="#formal-letter">Read the letter</a>
+      </article>
+    </div>
+    <div class="project" style="margin-top: 40px">
+      <article class="work" id="instagram">
+        <dl class="label">
+          <dt>Genre</dt><dd>Instagram carousel</dd>
+          <dt>Reader</dt><dd>FSU students</dd>
+          <dt>Format</dt><dd>4 slides, 4:5</dd>
+          <dt>Dated</dt><dd>Dec 2026</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Read Between the Labels</h4>
+          <p class="sub">Your Skincare Has a Sales Pitch</p>
+          <p class="desc">Borrows the look of beauty content, then interrupts it with questions. The cover pulls viewers in, the middle slides question “clinically tested” and “natural,” and the last slide gives a checklist to save for the next purchase.</p>
+          <ul class="carousel">
+            <li><figure><img src="images/ig-1.jpg" width="1080" height="1350" alt="Close-up of lips and cheek with streaks of white cream. Text: Your Skincare Has a Sales Pitch. Read Between the Labels."><figcaption><b>1 · Cover</b>Read Between the Labels</figcaption></figure></li>
+            <li><figure><img src="images/ig-2.jpg" width="1080" height="1350" alt="A brush applying a white mask to a face. Text: Tested for what? Caption: Clinically tested sounds reassuring. But a test for irritation doesn't automatically prove smoother skin. Ask what the study actually measured."><figcaption><b>2 · Tested for what?</b>Ask what the study actually measured.</figcaption></figure></li>
+            <li><figure><img src="images/ig-3.jpg" width="1080" height="1350" alt="A woman washing her face with foam. Text: Label Check. Caption: All natural? Natural doesn't mean gentle. Leaves on the label can't tell you how your skin will react."><figcaption><b>3 · Label check</b>Natural doesn’t mean gentle.</figcaption></figure></li>
+            <li><figure><img src="images/ig-4.jpg" width="1080" height="1350" alt="A dropper in an amber serum bottle. Text: Before buying. Finished formula? Percentage of what? Results? Measured how? Caption: Save this for your next skincare purchase!"><figcaption><b>4 · Before buying</b>Finished formula? Percentage of what? Measured how?</figcaption></figure></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="work" id="substack">
+        <dl class="label">
+          <dt>Genre</dt><dd>Substack article</dd>
+          <dt>Reader</dt><dd>FSU students</dd>
+          <dt>Format</dt><dd>Web article, APA refs</dd>
+          <dt>Dated</dt><dd>Nov 2026</dd>
+          <dt>Length</dt><dd>579 words</dd>
+          <dt>Sources</dt><dd>2</dd>
+        </dl>
+        <div class="work-body">
+          <h4>What Your Skincare Label Leaves Out</h4>
+          <p class="sub">The bottle can win you over before you have tried what is inside</p>
+          <p class="desc">The research rewritten for shoppers: second person, short sections, and clearly labeled hypothetical products in place of statistics. It ends with questions a reader can ask before checking out.</p>
+          <details>
+            <summary>Read the article <span class="wc">579 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="r-title">What Your Skincare Label Leaves Out</p>
+<p class="r-meta"><i>The bottle can win you over before you have tried what is inside</i><br>By Anna-Mariya Kvashchuk</p>
+<p>You walk into a beauty store for a cleanser. Ten minutes later, you are holding a $42 serum and mentally rearranging your skincare routine to make room for it. You have not tried it. You were not looking for it. But ‘clinically tested' is printed across the box, and suddenly putting it back feels like passing up better skin.</p>
+<p>After a few disappointing purchases, a confident claim can feel like a shortcut. You want something that works, and the packaging seems to be doing the homework for you. The catch is that you may be supplying some of the promise yourself.</p>
+<h5>The Promise you Filled In</h5>
+<p>Take “clinically tested.” If you see that beside a claim about smoother skin, you might naturally connect the two. Yet a test checking whether people tolerated a formula does not automatically prove it improved their skin texture. The phrase sounds complete; the missing detail is what the test was designed to find. The same gap appeared in an analysis of 110 cosmetic products sold in Brazil. Labels used terms such as “clinically tested” without clear explanations of the methods behind them (Vendruscolo et al., 2025). That does not mean the formulas failed. However, the researchers examined labeling, revealing how much interpretation fell to the shopper.</p>
+<h5>The Number That Does the Selling</h5>
+<p>Now picture a moisturizer advertising that “90% noticed smoother skin.” That is a hypothetical claim and it sounds so specific. But, was that nine people out of ten? Were they describing how their skin felt, or did someone measure a change? A positive response can be useful information. However it answers a different question from how much the product changed skin texture.</p>
+<p>Or consider two imagined serums displaying “10%” on their packaging. One percentage might describe a single ingredient; another might describe a blend derived from a compound. Matching numbers would not make them equivalent. If the label leaves that distinction unclear, you could end up comparing two things that only look similar on the shelf.</p>
+<h5>The Bottle With the Leaves</h5>
+<p>Then there is the moisturizer decorated with leaves and the word “natural". It feels like a gentle choice, especially when your skin is inflamed or sensitive. But botanical packaging cannot tell you how your skin will respond. Natural ingredients are “not necessarily safer or less irritating” (Boozalis &amp; Patel., 2018, p 841). Origin alone doesn’t settle whether a product suits you.</p>
+<h5>Before you Check Out</h5>
+<p>You shouldn’t need a chemistry degree to buy moisturizer. Start with the question that matters to your purchase. If you want smoother skin, look for information about that outcome. If a percentage catches your eye, check what it measures. A brand’s product page may explain what the front label leaves out; if it doesn’t, ask customer service.</p>
+<p>You can enjoy the packaging and still pause before paying for the promise. A product should earn its place in your routine through information that helps you choose, rather than through the feeling that a scientific phrase has already made the decision for you.</p>
+<h5 class="refs-title">References</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. <i>Journal of Dermatological Treatment</i>, <i>29</i>(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. <i>Dermatological Reviews</i>, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+      <article class="work" id="formal-letter">
+        <dl class="label">
+          <dt>Genre</dt><dd>Formal letter</dd>
+          <dt>Reader</dt><dd>Skincare product &amp; marketing teams</dd>
+          <dt>Format</dt><dd>Business letter</dd>
+          <dt>Dated</dt><dd>Nov 9, 2026</dd>
+          <dt>Length</dt><dd>321 words</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Request for Clearer Evidence Behind Skincare Claims</h4>
+          <p class="sub">To the Product Development and Marketing Teams at U.S. skincare manufacturers</p>
+          <p class="desc">A short, practical ask: start with the most prominent claim on one serum or moisturizer, and link it to a plain summary of what was tested, who took part, for how long, and what was measured. It addresses label space and proprietary formulas directly.</p>
+          <details>
+            <summary>Read the letter <span class="wc">321 words</span></summary>
+            <div class="reader"><div class="inner">
+<p class="right">November 9, 2026</p>
+<div class="stack">
+<p>Product Development and Marketing Teams</p>
+<p>U.S. Skincare Manufacturers</p>
+<p>Request for clearer evidence behind skincare claims</p>
+</div>
+<p class="gap">Dear Product Development and Marketing Teams,</p>
+<p>As a first year chemical engineering student at Florida State University interested in cosmetic formulation, I am asking skincare manufacturers to make the evidence behind product claims more accessible. Product development and marketing teams can help consumers distinguish what research demonstrates from what a brief label may lead them to believe.</p>
+<p>When someone picks up a serum labeled “clinically tested,” they may assume the benefit that caught their attention has been demonstrated. The shopper might be choosing carefully because their budget is tight or because previous products have disappointed them. A short explanation of what the test actually showed could help them actually make that choice with more confidence.</p>
+<p>A manageable place to start would be the most prominent claim on one facial serum or moisturizer. A linked webpage or QR code could explain whether the finished formulas were tested, who participated, how long testing lasted, and what was measured. When a percentage comes from a customer questionnaire, describing it in a way that would make its meaning clearer. A single product would be a reasonable way to attempt this without redesigning an entire brand.</p>
+<p>I understand that a small package cannot hold an entire study and that proprietary formulas need protection. A short summary can still describe the basis for a claim without revealing the formula itself. Keeping that information in one place could also make it easier for your customer service staff to answer product related questions more consistently.</p>
+<p>Someone comparing two moisturizers should be able to understand what each promises without searching through marketing language. Explaining the basis for those promises would also give your team a chance to communicate the work behind them. That is something people would value as both consumers and individuals.</p>
+<div class="stack gap">
+<p>Sincerely,</p>
+<p>Anna-Mariya Kvashchuk</p>
+<p>Chemical Engineering Student</p>
+<p>Florida State University</p>
+</div>
+            </div></div>
+          </details>
+        </div>
+      </article>
+
+      <article class="work" id="rationale">
+        <dl class="label">
+          <dt>Genre</dt><dd>Rhetorical rationale</dd>
+          <dt>Reader</dt><dd>Instructor</dd>
+          <dt>Format</dt><dd>APA 7</dd>
+          <dt>Version</dt><dd>Final</dd>
+          <dt>Dated</dt><dd>Dec 5, 2026</dd>
+          <dt>Length</dt><dd>1,170 words</dd>
+          <dt>Sources</dt><dd>2</dd>
+        </dl>
+        <div class="work-body">
+          <h4>Rhetorical Rationale</h4>
+          <p class="sub">Why each genre in the campaign works the way it does</p>
+          <p class="desc">Explains the choices behind all three pieces: who each one is for, how the carousel uses the look of beauty content, how the article moves from pathos to logos, and how the letter works within its readers’ constraints. It ends with what draft review changed and what limits remain.</p>
+          <details>
+            <summary>Read the rationale <span class="wc">1,170 words</span></summary>
+            <div class="reader"><div class="inner">
+<div class="stack">
+<p>Anna-Mariya Kvashchuk</p>
+<p>ENC2135</p>
+<p>Ali Cardelli</p>
+</div>
+<p class="r-title" style="margin-top: 1.2em">Rhetorical Rationale</p>
+<div class="indent" id="rationale-text">
+<p>My campaign argues that skincare consumers deserve clear explanations of the evidence behind product claims. My investigative research began with a question about how misleading labeling affects perceptions of product efficacy and purchasing decisions. For this project, I developed that question into a position: manufacturers should make claims easier to evaluate, and consumers should ask what those claims actually demonstrate before purchasing. As an individual interested in product formulation, I wanted to connect the science behind products with the decisions people make in stores. An Instagram carousel, a Substack article, and a formal letter allowed me to approach that problem from different perspectives.</p>
+<p>I identified two main audiences with different responsibilities. The Instagram post and Substack article address college-age skincare shoppers who encounter persuasive packaging and online recommendations. These readers may care about ingredients while having limited time or money to investigate every purchase. My letter addresses product development and marketing teams at U.S. skincare companies, whose work influences both formulas and their presentation. Consumers can ask better questions, while manufacturers can provide accessible answers. Addressing both groups keeps my argument from placing the entire responsibility for understanding a product on the person buying it.</p>
+<p>For Instagram, I used the visual language of beauty content to introduce a more questioning approach to skincare. Close-up photographs of skin, cream, and a serum bottle establish the subject immediately. The neutral colors and large type fit the appearance of content my intended audience might already follow. However, the cover phrase, “Read Between the Labels,” asks viewers to examine what they are seeing. Placing “Your Skincare Has a Sales Pitch” above it signals the persuasive purpose of packaging. I wanted the design to draw viewers in while giving them a reason to continue through the carousel.</p>
+<p>The following slides turn that curiosity into specific questions. “Tested for what?” interrupts the reassuring impression created by “clinically tested.” The brief explanation underneath gives readers a distinction they can apply without requiring a detailed discussion of research methods. The slide about natural ingredients similarly connects an appealing image with an assumption worth examining. Finally, the serum slide asks about the finished formula, the meaning of percentage, and how results were measured. Its request to save the post gives the audience a manageable action. The carousel works as a reminder that someone could return to while shopping, although its short format limits how much scientific context I can explain.</p>
+<p>The Substack article gives those questions more room through examples. I open with a shopper entering a beauty store for a cleanser and leaving tempted by a $42 serum. The price makes the decision concrete, while the unexpected purchase illustrates how packaging can redirect someone’s intentions. Using “you” places readers inside the situation. This opening appeals to pathos through the familiar hope of finding something that really works, especially after disappointing purchases. I wanted readers to recognize the experience before encountering research, so the article begins with the decision they face rather than a list of studies.</p>
+<p>Once that connection is established, the article uses hypothetical claims to develop its reasoning. A moisturizer advertising that “90% noticed smoother skin” raises questions about participation and measurement. Two imagined serums displaying “10%” show why a number may need explanation before it supports a comparison. These examples appeal to logos because they demonstrate how to examine a claim step by step. I identify them as hypothetical so readers can distinguish illustrations from documented findings about actual products. Short sections such as “The Number That Does the Selling” also make the article easier to navigate and connect the examples to recognizable marketing strategies.</p>
+<p>Research supports the article’s credibility without taking over its voice. I use the studies cited in my draft to explain why the shopping examples deserve attention. The discussion of Vendruscolo et al. (2025) includes an important qualification: examining labels does not establish that the formulas failed. That distinction supports my ethos by showing that I am considering what the evidence can demonstrate. For a topic connected to cosmetic formulation, distinguishing a label’s wording from a product’s performance is also part of communicating scientific information responsibly. Boozalis and Patel (2018) help support the discussion of assumptions surrounding natural ingredients. Including references gives interested readers a way to investigate further, while the examples explain why that information matters to an everyday purchase.</p>
+<p>The formal letter shifts the campaign toward the people who can change how evidence is communicated. I introduce myself as a first-year chemical engineering student interested in cosmetic formulation, establishing a relevant connection without presenting myself as an experienced industry expert. The greeting, direct opening request, and professional closing follow the conventions of a formal letter. Within that structure, I describe a shopper with a tight budget or a history of disappointing products. This “humanized” example gives the request a practical purpose and encourages the recipients to consider the person trying to interpret their claims.</p>
+<p>My proposal also accounts for the recipients’ constraints. Instead of expecting a package to contain an entire study, I suggested a linked webpage or QR code explaining the basis of a prominent claim on one product. Beginning with a single serum or moisturizer makes the request more manageable. Acknowledging proprietary formulas recognizes that companies have information they need to protect. I also point out how an accessible summary could help customer service staff answer questions consistently. These choices appeal to the recipients’ professional responsibilities and give them a reason to see clearer communication as useful within their own work.</p>
+<p>Draft review helped me recognize that each genre needed a different balance of explanation and persuasion. The Substack needed a stronger opening and more examples to keep readers interested, so I brought the shopping situation forward and connected the research to it. The letter also needed a smoother voice. Organizing it around the consumer’s problem and a feasible request made it feel more like communication with people who could act on the issue. Those revisions showed me that the same research can support different kinds of writing without requiring every piece to resemble an academic essay.</p>
+<p>There are still limitations to address. The Instagram design could initially resemble a skincare advertisement, making the questioning headlines especially important. Its brief captions also cannot answer every question raised by the final slide. A more-specific company recipient could strengthen the letter by allowing me to connect the request to an actual product claim. I can evaluate these choices against the campaign’s purpose, but I cannot claim that the work changed purchasing behavior or company practices without audience responses. Together, the pieces offer a coherent progression: notice a claim, examine its meaning, and make the supporting information easier to find.</p>
+</div>
+<h5 class="refs-title">References</h5>
+<p class="ref">Boozalis, E., &amp; Patel, S. (2018). Clinical utility of marketing terms used for over-the-counter dermatologic products. <i>Journal of Dermatological Treatment</i>, <i>29</i>(3), 841–845. <a href="https://doi.org/10.1080/09546634.2018.1467540">https://doi.org/10.1080/09546634.2018.1467540</a></p>
+<p class="ref">Vendruscolo, C. W., Bagatin, E. &amp; Leonardi, G. R. (2025). The science behind the label: evaluating claims in dermatologist-recommended cosmetics. <i>Dermatological Reviews</i>, 6(4), Article e70045. <a href="https://doi.org/10.1002/der2.70045">https://doi.org/10.1002/der2.70045</a></p>
+            </div></div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="sources">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The research behind it</h2>
+      <p>Six sources carried the whole semester, and a seventh, Wolf et al. (2026), came in with the essay’s revision. This shows which pieces drew on each one.</p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Type</th><th class="dot">Bib.</th><th class="dot">Essay</th><th class="dot">Proposal</th><th class="dot">Article</th><th class="dot">Rationale</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="cite"><b>Boozalis &amp; Patel (2018)</b><span>Clinical utility of marketing terms used for over-the-counter dermatologic products</span></td><td class="kind">Systematic review</td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td></tr>
+          <tr><td class="cite"><b>Vendruscolo, Bagatin &amp; Leonardi (2025)</b><span>The science behind the label: evaluating claims in dermatologist-recommended cosmetics</span></td><td class="kind">Packaging study</td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td></tr>
+          <tr><td class="cite"><b>Lee, Goh &amp; Mohd Noor (2019)</b><span>Understanding purchase intention of university students towards skin care products</span></td><td class="kind">Survey study</td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td></tr>
+          <tr><td class="cite"><b>Levin &amp; Momin (2010)</b><span>How much do we really know about our favorite cosmeceutical ingredients?</span></td><td class="kind">Clinical review</td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td></tr>
+          <tr><td class="cite"><b>Nguyen et al. (2020)</b><span>Bioactive ingredients in Korean cosmeceuticals: Trends and research evidence</span></td><td class="kind">Literature review</td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td></tr>
+          <tr><td class="cite"><b>U.S. Food and Drug Administration (n.d.)</b><span>Cosmetics labeling claims</span></td><td class="kind">Federal guidance</td><td class="dot"><i title="Cited"></i></td><td class="dot"><i title="Cited"></i></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td></tr>
+          <tr><td class="cite"><b>Wolf, Krause &amp; Henkel (2026)</b><span>Is the cleanser really “clean”? A front-of-package labeling framework on effectiveness and ingredient claims</span></td><td class="kind">Packaging &amp; consumer study</td><td class="dot"><span class="none">·</span></td><td class="dot"><i title="Cited"></i></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td><td class="dot"><span class="none">·</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">The Instagram carousel and the formal letter carry the research without formal citations. The carousel’s short format leaves room only for questions, and the letter relies on a concrete, low-cost request for its industry readers.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Anna-Mariya Kvashchuk · Chemical Engineering · Florida State University</span>
+    <span>ENC2135 · Fall 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  function openFromHash() {
+    var id = (location.hash || "").slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var d = el.querySelector("details");
+    if (d) d.open = true;
+  }
+  window.addEventListener("hashchange", openFromHash);
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  });
+  openFromHash();
+})();
+</script>
+</body>
+</html>
